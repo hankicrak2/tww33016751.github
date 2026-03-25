@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cookies + JTK</title>
+
+<style>
+    body {
+        margin: 0;
+        background: white;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Banner */
+    #cookie-banner {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background: #f5f5f5;
+        border-top: 1px solid #ccc;
+        padding: 20px;
+    }
+
+    .buttons {
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 8px 14px;
+        margin-right: 10px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .accept { background: #007bff; color: white; }
+    .reject { background: #ccc; }
+
+    /* Contenedor centrado */
+    #content {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 620px;
+        height: 494px;
+        transform: translate(-50%, -50%);
+    }
+
+    /* Imágenes superpuestas */
+    .img-layer {
+        position: absolute;
+        width: 620px;
+        height: 494px;
+        top: 0;
+        left: 0;
+    }
+
+    .invert {
+        filter: invert(1);
+    }
+</style>
+</head>
+
+<body>
+
+<div id="cookie-banner">
+    <p>
+        Esta página utiliza cookies para mejorar la experiencia del usuario, 
+        analizar el tráfico y personalizar contenido. Puedes aceptar todas las cookies 
+        o rechazarlas.
+    </p>
+    <div class="buttons">
+        <button class="accept" onclick="aceptarCookies()">Aceptar todas</button>
+        <button class="reject" onclick="rechazarCookies()">Rechazar</button>
+    </div>
+</div>
+
+<!-- Contenido -->
+<div id="content">
+    <img id="img1" class="img-layer" src="JTK.webp">
+    <img id="img2" class="img-layer invert" src="JTK.webp" style="opacity:0;">
+</div>
+
+<audio id="audio" src="JTK.mp3" loop></audio>
+
+<script>
+let intervalo;
+
+function iniciarEfecto() {
+    const img1 = document.getElementById("img1");
+    const img2 = document.getElementById("img2");
+
+    intervalo = setInterval(() => {
+        if (img1.style.opacity === "0") {
+            img1.style.opacity = "1";
+            img2.style.opacity = "0";
+        } else {
+            img1.style.opacity = "0";
+            img2.style.opacity = "1";
+        }
+    }, 10);
+}
+
+function aceptarCookies() {
+    document.getElementById("cookie-banner").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    const audio = document.getElementById("audio");
+    audio.play();
+
+    iniciarEfecto();
+}
+
+function rechazarCookies() {
+    document.getElementById("cookie-banner").style.display = "none";
+}
+</script>
+
+</body>
+</html>
